@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FinalProject">
         <activity
-            android:name=".MainActivity"
+            android:name=".Class"
             android:exported="false" />
         <activity
             android:name=".AddActivity"
@@ -27,7 +27,7 @@
             android:name=".FriendsActivity"
             android:exported="false" />
         <activity
-            android:name=".Class"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

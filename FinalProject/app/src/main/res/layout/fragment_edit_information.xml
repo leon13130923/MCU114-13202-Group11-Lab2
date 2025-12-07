@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".EditInformationFragment">
+
+    <!-- TODO: Update blank fragment layout -->
+
+
+    <TextView
+        android:id="@+id/tvEditInformation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="40dp"
+        android:text="個人資訊"
+        android:textSize="28sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/EUserName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="35dp"
+        android:text="用戶名稱"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="@+id/tvEditInformation"
+        app:layout_constraintTop_toBottomOf="@+id/tvEditInformation" />
+
+    <EditText
+        android:id="@+id/editUserName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:hint="請輸入用戶名稱"
+        android:ems="10"
+        android:inputType="text"
+
+        app:layout_constraintStart_toStartOf="@+id/EUserName"
+        app:layout_constraintTop_toBottomOf="@+id/EUserName" />
+
+    <TextView
+        android:id="@+id/EUserSchool"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="學校名稱"
+        android:layout_marginTop="35dp"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="@+id/EUserName"
+        app:layout_constraintTop_toBottomOf="@+id/editUserName"
+        />
+
+    <EditText
+        android:id="@+id/editUserSchool"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:ems="10"
+        android:inputType="text"
+
+        android:hint="請輸入學校名稱"
+        app:layout_constraintStart_toStartOf="@+id/EUserSchool"
+        app:layout_constraintTop_toBottomOf="@+id/EUserSchool" />
+
+
+    <TextView
+        android:id="@+id/EUserNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:layout_marginTop="35dp"
+        android:text="學號"
+        app:layout_constraintStart_toStartOf="@+id/EUserSchool"
+        app:layout_constraintTop_toBottomOf="@+id/editUserSchool" />
+
+    <EditText
+        android:id="@+id/editUserNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:ems="10"
+        android:inputType="text"
+
+        android:hint="請輸入學號"
+        app:layout_constraintStart_toStartOf="@+id/EUserNumber"
+        app:layout_constraintTop_toBottomOf="@+id/EUserNumber" />
+
+    <Button
+        android:id="@+id/btnEditSave"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+
+        android:layout_marginTop="56dp"
+        android:text="保存更改"
+        app:layout_constraintEnd_toStartOf="@+id/button2"
+
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editUserNumber"
+        app:layout_constraintWidth_percent="0.5" />
+
+    <Button
+        android:id="@+id/btnEditCancel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+
+        android:text="取消"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/btnEditSave"
+        app:layout_constraintWidth_percent="0.5" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

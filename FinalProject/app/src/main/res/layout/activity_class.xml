@@ -9,6 +9,7 @@
 
     <!-- ====== AppBar (Toolbar 需要放在這裡) ====== -->
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/classAction"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -22,91 +23,689 @@
             app:menu="@menu/timetable_menu"/>
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- ====== Fragment Container ====== -->
-    <FrameLayout
-        android:id="@+id/fragmentContainer"
+
+    <!-- ====== 課表區域 (取代原本的 Fragment Container) ====== -->
+    <ScrollView
+        android:id="@+id/ScrollVertical"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <HorizontalScrollView
+            android:id="@+id/ScrollHorizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fillViewport="true">
+
+            <GridLayout
+                android:id="@+id/TimetableGrid"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:columnCount="6"
+                android:orientation="horizontal"
+                android:rowCount="15">
+
+                <!-- 左上角空格 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#DDDDDD"
+                    android:gravity="center"
+                    android:text="" />
+
+                <!-- 星期標題 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:layout_row="0"
+                    android:layout_column="1"
+                    android:background="#FFCC80"
+                    android:gravity="center"
+                    android:text="星期一" />
+
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFCC80"
+                    android:gravity="center"
+                    android:text="星期二" />
+
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFCC80"
+                    android:gravity="center"
+                    android:text="星期三" />
+
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFCC80"
+                    android:gravity="center"
+                    android:text="星期四" />
+
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFCC80"
+                    android:gravity="center"
+                    android:text="星期五" />
+
+                <!-- 節次 1 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="1"/>
+                <TextView
+                    android:id="@+id/cell_1_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_1_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_1_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_1_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_1_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 2 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="2" />
+                <TextView
+                    android:id="@+id/cell_2_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text="" />
+                <TextView
+                    android:id="@+id/cell_2_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text="" />
+                <TextView
+                    android:id="@+id/cell_2_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text="" />
+                <TextView
+                    android:id="@+id/cell_2_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text="" />
+                <TextView
+                    android:id="@+id/cell_2_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text="" />
+
+                <!-- 節次 3 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="3"/>
+                <TextView
+                    android:id="@+id/cell_3_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_3_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_3_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_3_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_3_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 4 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="4"/>
+                <TextView
+                    android:id="@+id/cell_4_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_4_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_4_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_4_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_4_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 5 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="5"/>
+                <TextView
+                    android:id="@+id/cell_5_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_5_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_5_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_5_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_5_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 6 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="6"/>
+                <TextView
+                    android:id="@+id/cell_6_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_6_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_6_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_6_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_6_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 7 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="7"/>
+                <TextView
+                    android:id="@+id/cell_7_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_7_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_7_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_7_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_7_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 8 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="8"/>
+                <TextView
+                    android:id="@+id/cell_8_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_8_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_8_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_8_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_8_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 9 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="9"/>
+                <TextView
+                    android:id="@+id/cell_9_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_9_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_9_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_9_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_9_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 10 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="10"/>
+                <TextView
+                    android:id="@+id/cell_10_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_10_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_10_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_10_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_10_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 11 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="11"/>
+                <TextView
+                    android:id="@+id/cell_11_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_11_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_11_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_11_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_11_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 12 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="12"/>
+                <TextView
+                    android:id="@+id/cell_12_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_12_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_12_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_12_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_12_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 13 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="13"/>
+                <TextView
+                    android:id="@+id/cell_13_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_13_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_13_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_13_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_13_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+                <!-- 節次 14 -->
+                <TextView
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFEE58"
+                    android:gravity="center"
+                    android:text="14"/>
+                <TextView
+                    android:id="@+id/cell_14_1"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_14_2"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_14_3"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_14_4"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+                <TextView
+                    android:id="@+id/cell_14_5"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:text=""/>
+
+            </GridLayout>
+        </HorizontalScrollView>
+    </ScrollView>
 
 
-    <!--<?xml version="1.0" encoding="utf-8"?>-->
-<!--<androidx.coordinatorlayout.widget.CoordinatorLayout-->
-<!--    xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
-<!--    android:layout_width="match_parent"-->
-<!--    android:id="@+id/main"-->
-<!--    android:layout_height="match_parent">-->
-
-
-<!--    &lt;!&ndash; Fragment Container &ndash;&gt;-->
-<!--    <androidx.appcompat.widget.Toolbar-->
-<!--        android:id="@+id/toolbar"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:background="?attr/colorPrimary"-->
-<!--        android:minHeight="?attr/actionBarSize"-->
-<!--        android:theme="?attr/actionBarTheme"-->
-<!--        app:title="課表分享"-->
-<!--        app:navigationIcon="@drawable/baseline_school_24"-->
-<!--        app:menu="@menu/timetable_menu"/>-->
-
+    <!--   ====== Fragment Container ======   -->
 <!--    <FrameLayout-->
 <!--        android:id="@+id/fragmentContainer"-->
 <!--        android:layout_width="match_parent"-->
 <!--        android:layout_height="match_parent"-->
-<!--        android:layout_marginTop="?attr/actionBarSize"-->
 <!--        app:layout_behavior="@string/appbar_scrolling_view_behavior" />-->
 
-<!--</androidx.coordinatorlayout.widget.CoordinatorLayout>-->
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 
-    <!--<?xml version="1.0" encoding="utf-8"?>-->
-<!--<LinearLayout-->
-<!--    xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
-<!--    xmlns:tools="http://schemas.android.com/tools"-->
-<!--    android:layout_width="match_parent"-->
-<!--    android:layout_height="match_parent"-->
-<!--    android:orientation="vertical"  tools:context=".MainActivity">-->
-
-<!--    <androidx.appcompat.widget.Toolbar-->
-<!--        android:id="@+id/my_toolbar"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="?attr/actionBarSize"-->
-<!--        android:background="#673AB7"  app:title="課表分享"-->
-<!--        app:titleTextColor="@android:color/white"-->
-<!--        app:navigationIcon="@drawable/baseline_school_24"  />-->
-<!--    <ScrollView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="match_parent"-->
-<!--        android:id="@+id/main">-->
-
-<!--        <HorizontalScrollView-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:background="#DCDCDC">-->
-
-<!--            <LinearLayout-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:orientation="vertical">-->
-
-<!--                <TextView-->
-<!--                    android:layout_width="1200dp"-->
-<!--                    android:layout_height="2000dp"-->
-<!--                    android:background="#FFFFFFFF"-->
-<!--                    android:padding="50dp"-->
-<!--                    android:text="確認介面長寬 /n 1111111111111111"-->
-<!--                    android:textSize="24sp"-->
-<!--                    android:gravity="top|start" />-->
-
-<!--            </LinearLayout>-->
-
-<!--        </HorizontalScrollView>-->
-
-<!--    </ScrollView>-->
-
-<!--</LinearLayout>-->

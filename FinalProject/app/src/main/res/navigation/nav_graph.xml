@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/displayInformationFragment">
+
+    <fragment
+        android:id="@+id/displayInformationFragment"
+        android:name="com.example.finalproject.DisplayInformationFragment"
+        android:label="fragment_display_information"
+        tools:layout="@layout/fragment_display_information" >
+        <action
+            android:id="@+id/action_displayInformationFragment_to_editInformationFragment"
+            app:destination="@id/editInformationFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim" />
+    </fragment>
+    <fragment
+        android:id="@+id/editInformationFragment"
+        android:name="com.example.finalproject.EditInformationFragment"
+        android:label="fragment_edit_information"
+        tools:layout="@layout/fragment_edit_information" >
+        <action
+            android:id="@+id/action_editInformationFragment_to_displayInformationFragment"
+            app:destination="@id/displayInformationFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim" />
+    </fragment>
+</navigation>
