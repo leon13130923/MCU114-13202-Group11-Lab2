@@ -11,16 +11,18 @@ import com.example.finalproject.databinding.ActivitySettingBinding
 
 class SettingActivity : AppCompatActivity() {
 
+    // 建議啟用 ViewBinding 以便於存取視圖
     private lateinit var binding: ActivitySettingBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-//        binding = ActivitySettingBinding.inflate(layoutInflater)
-//        setContentView(binding.root)
 
-        setContentView(R.layout.activity_setting)
+        // 啟用 ViewBinding
+        binding = ActivitySettingBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+//        setContentView(R.layout.activity_setting)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -28,14 +30,11 @@ class SettingActivity : AppCompatActivity() {
         }
 
 
-//        binding.imageSettingButton.setOnClickListener {
-//           startActivity(Intent(this, Class::class.java))
-//            finish()  // 結束當前 Activity，自動回到上一頁
-//        }
-        val imageButton = findViewById<ImageButton>(R.id.imageSettingButton)
 
-        imageButton.setOnClickListener {
-            finish()
+        // 使用 Binding 存取按鈕，實現返回功能
+        binding.imageSettingButton.setOnClickListener {
+            finish() // 結束當前 Activity，返回到 ClassActivity
         }
+
     }
 }

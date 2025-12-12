@@ -7,7 +7,7 @@
     tools:context=".AddTaskFragment"
     android:padding="20dp">
 
-    <!-- TODO: Update blank fragment layout -->
+
     <TextView
         android:id="@+id/tvTitleTask"
         android:layout_width="wrap_content"
@@ -18,64 +18,173 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- 課程名稱 -->
-    <EditText
-        android:id="@+id/etCourseTask"
-        android:layout_width="0dp"
+    <TextView
+        android:id="@+id/labelCourse"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:hint="課程名稱"
-        android:padding="12dp"
+        android:text="選擇課程"
+        android:textSize="14sp"
+        android:textColor="@color/gray"
+        android:layout_marginTop="24dp"
         app:layout_constraintTop_toBottomOf="@id/tvTitleTask"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp" />
+        app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- 任務名稱 -->
-    <EditText
-        android:id="@+id/etTask"
+    <Spinner
+        android:id="@+id/spinnerCourse"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:hint="任務名稱"
         android:padding="12dp"
-        app:layout_constraintTop_toBottomOf="@id/etCourseTask"
+        android:background="@drawable/bg_spinner_border"
+        app:layout_constraintTop_toBottomOf="@id/labelCourse"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="4dp" />
 
-    <!-- 截止日期 -->
+    <TextView
+        android:id="@+id/labelTask"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="任務名稱"
+        android:textSize="14sp"
+        android:textColor="@color/gray"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/spinnerCourse"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <EditText
+        android:id="@+id/etTaskName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="輸入任務名稱"
+        android:padding="12dp"
+        android:inputType="textCapSentences"
+        app:layout_constraintTop_toBottomOf="@id/labelTask"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/labelDeadline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="截止日期與時間"
+        android:textSize="14sp"
+        android:textColor="@color/gray"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/etTaskName"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <EditText
         android:id="@+id/etDeadline"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:hint="截止日期"
+        android:hint="點擊選擇日期與時間"
         android:padding="12dp"
-        app:layout_constraintTop_toBottomOf="@id/etTask"
+        android:drawableEnd="@drawable/outline_calendar_month_24"
+        android:clickable="true"
+        android:focusable="false"
+        android:cursorVisible="false"
+        app:layout_constraintTop_toBottomOf="@id/labelDeadline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="4dp" />
 
-    <Button
-        android:id="@+id/btnTaskCancel"
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="60dp"
-
-        android:text="取消"
-        app:layout_constraintEnd_toStartOf="@id/btnTaskConfirm"
-        app:layout_constraintStart_toStartOf="parent"
+        android:orientation="horizontal"
+        android:layout_marginTop="40dp"
         app:layout_constraintTop_toBottomOf="@+id/etDeadline"
-        app:layout_constraintWidth_percent="0.5" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-    <Button
-        android:id="@+id/btnTaskConfirm"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        <Button
+            android:id="@+id/btnTaskCancel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="取消"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_marginEnd="8dp"/>
 
-        android:text="加入任務"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/btnTaskCancel"
-        app:layout_constraintTop_toTopOf="@+id/btnTaskCancel"
-        app:layout_constraintWidth_percent="0.5" />
+        <Button
+            android:id="@+id/btnTaskConfirm"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="加入任務"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+    <!-- TODO: Update blank fragment layout -->
+<!--    <TextView-->
+<!--        android:id="@+id/tvTitleTask"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="新增任務"-->
+<!--        android:textSize="22sp"-->
+<!--        android:textStyle="bold"-->
+<!--        app:layout_constraintTop_toTopOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent" />-->
+
+<!--    &lt;!&ndash; 課程名稱 &ndash;&gt;-->
+<!--    <EditText-->
+<!--        android:id="@+id/etCourseTask"-->
+<!--        android:layout_width="0dp"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:hint="課程名稱"-->
+<!--        android:padding="12dp"-->
+<!--        app:layout_constraintTop_toBottomOf="@id/tvTitleTask"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        android:layout_marginTop="16dp" />-->
+
+<!--    &lt;!&ndash; 任務名稱 &ndash;&gt;-->
+<!--    <EditText-->
+<!--        android:id="@+id/etTask"-->
+<!--        android:layout_width="0dp"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:hint="任務名稱"-->
+<!--        android:padding="12dp"-->
+<!--        app:layout_constraintTop_toBottomOf="@id/etCourseTask"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        android:layout_marginTop="16dp" />-->
+
+<!--    &lt;!&ndash; 截止日期 &ndash;&gt;-->
+<!--    <EditText-->
+<!--        android:id="@+id/etDeadline"-->
+<!--        android:layout_width="0dp"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:hint="截止日期"-->
+<!--        android:padding="12dp"-->
+<!--        app:layout_constraintTop_toBottomOf="@id/etTask"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        android:layout_marginTop="16dp" />-->
+
+<!--    <Button-->
+<!--        android:id="@+id/btnTaskCancel"-->
+<!--        android:layout_width="0dp"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="60dp"-->
+
+<!--        android:text="取消"-->
+<!--        app:layout_constraintEnd_toStartOf="@id/btnTaskConfirm"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/etDeadline"-->
+<!--        app:layout_constraintWidth_percent="0.5" />-->
+
+<!--    <Button-->
+<!--        android:id="@+id/btnTaskConfirm"-->
+<!--        android:layout_width="0dp"-->
+<!--        android:layout_height="wrap_content"-->
+
+<!--        android:text="加入任務"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toEndOf="@id/btnTaskCancel"-->
+<!--        app:layout_constraintTop_toTopOf="@+id/btnTaskCancel"-->
+<!--        app:layout_constraintWidth_percent="0.5" />-->
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

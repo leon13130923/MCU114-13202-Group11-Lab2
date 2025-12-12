@@ -16,14 +16,18 @@ import androidx.fragment.app.Fragment
 import com.example.finalproject.databinding.ActivityAddBinding
 import com.example.finalproject.databinding.ActivityMainBinding
 import com.google.android.material.tabs.TabLayout
+import androidx.activity.viewModels // 新增
 
-class AddActivity : AppCompatActivity() , AddCourseFragment.OnCourseAddedListener{
+class AddActivity : AppCompatActivity() , AddCourseFragment.OnCourseAddedListener{   // 保持介面實作
 
 
 
     private lateinit var binding: ActivityAddBinding
 
-    private lateinit var imgButton: ImageButton
+    // 引入 ViewModel (新增)
+    private val courseViewModel: CourseViewModel by viewModels()
+
+    private lateinit var imgButton: ImageButton  // 返回按鈕
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,8 +44,6 @@ class AddActivity : AppCompatActivity() , AddCourseFragment.OnCourseAddedListene
         }
 
 
-//        binding = ActivityAddBinding.inflate(layoutInflater)
-//        setContentView(binding.root)
 
         binding.imageAddButton.setOnClickListener {
 //            startActivity(Intent(this, Class::class.java))
@@ -81,19 +83,19 @@ class AddActivity : AppCompatActivity() , AddCourseFragment.OnCourseAddedListene
 
     // 實作 AddCourseFragment.OnCourseAddedListener 介面
     override fun onCourseAdded(course: Course) {
-        // 將課程資料透過 Intent 返回給 ClassActivity
-        val resultIntent = Intent().apply {
-            putExtra("course", course) // 因為 Course 實作了 Parcelable,可以直接傳遞
-        }
 
-        setResult(RESULT_OK, resultIntent)
+        // 這裡不再回傳課程，而是將儲存邏輯交給 ViewModel/Repository
+
+        // 1. 將課程儲存到 Firestore (可以選擇在這裡調用 ViewModel)
+        // courseViewModel.addCourse(course) // 也可以在 Fragment 裡調用
+
+        // 2. 課程儲存成功後，設置 RESULT_OK
+        setResult(RESULT_OK) // 不再需要傳遞 Intent data
         finish() // 關閉 AddActivity,返回 ClassActivity
-    }
 
-//    // 提供給 Fragment 呼叫，用於切換 Tab
-//    fun switchToTab(position: Int) {
-//        binding.tabAddLayout.getTabAt(position)?.select()
-//    }
+
+
+    }
 }
 
 
@@ -103,3 +105,14 @@ class AddActivity : AppCompatActivity() , AddCourseFragment.OnCourseAddedListene
 //        imgButton.setOnClickListener {
 //            startActivity(Intent(this, Class::class.java))
 //        }
+
+
+/*
+// 將課程資料透過 Intent 返回給 ClassActivity
+        val resultIntent = Intent().apply {
+            putExtra("course", course) // 因為 Course 實作了 Parcelable,可以直接傳遞
+        }
+
+        setResult(RESULT_OK, resultIntent)
+        finish() // 關閉 AddActivity,返回 ClassActivity
+* */

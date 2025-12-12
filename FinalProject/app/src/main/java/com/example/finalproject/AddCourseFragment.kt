@@ -13,7 +13,9 @@ import android.widget.Spinner
 import android.widget.Toast
 
 
+
 import android.widget.*
+import androidx.fragment.app.activityViewModels
 
 import androidx.fragment.app.setFragmentResult
 import androidx.navigation.fragment.findNavController
@@ -30,9 +32,12 @@ private const val ARG_PARAM2 = "param2"
  */
 class AddCourseFragment : Fragment() {
 
-    // 定義介面,用於傳遞資料給 Activity
+    // 取得與宿主 Activity 共用的 CourseViewModel
+    private val courseViewModel: CourseViewModel by activityViewModels() // 使用 activityViewModels()
+
+    // 定義介面,用於通知 Activity 課程已新增並關閉 (不再需要傳遞 Course 物件)
     interface OnCourseAddedListener {
-        fun onCourseAdded(course: Course)
+        fun onCourseAdded(course: Course) // 保持簽名以符合 AddActivity
     }
 
     private var listener: OnCourseAddedListener? = null
@@ -163,8 +168,27 @@ class AddCourseFragment : Fragment() {
         return true
     }
 
+//    private fun addCourse() {
+//        val course = Course(
+//            courseName = etCourseName.text.toString().trim(),
+//            classroom = etClassroom.text.toString().trim(),
+//            teacher = etTeacher.text.toString().trim(),
+//            dayOfWeek = spWeek.selectedItemPosition + 1, // 1-5 代表周一到周五
+//            startPeriod = spStartPeriod.selectedItemPosition + 1,
+//            endPeriod = spEndPeriod.selectedItemPosition + 1,
+//            color = getRandomColor()
+//        )
+//
+//        // 透過介面傳遞給 AddActivity
+//        listener?.onCourseAdded(course)
+//
+//        // 顯示成功訊息
+//        Toast.makeText(requireContext(), "課程「${course.courseName}」已新增", Toast.LENGTH_LONG).show()
+//    }
+
     private fun addCourse() {
-        val course = Course(
+        val newCourse = Course(
+            // id 留空，讓 Firestore 自動生成
             courseName = etCourseName.text.toString().trim(),
             classroom = etClassroom.text.toString().trim(),
             teacher = etTeacher.text.toString().trim(),
@@ -172,13 +196,17 @@ class AddCourseFragment : Fragment() {
             startPeriod = spStartPeriod.selectedItemPosition + 1,
             endPeriod = spEndPeriod.selectedItemPosition + 1,
             color = getRandomColor()
+            // userId 留空，將在 Repository 中自動填寫
         )
 
-        // 透過介面傳遞給 AddActivity
-        listener?.onCourseAdded(course)
+        // 1. 使用 ViewModel 將課程儲存到 Firestore
+        courseViewModel.addCourse(newCourse)
 
-        // 顯示成功訊息
-        Toast.makeText(requireContext(), "課程「${course.courseName}」已新增", Toast.LENGTH_SHORT).show()
+        // 2. 透過介面通知 AddActivity 儲存已完成，可以關閉
+        listener?.onCourseAdded(newCourse)
+
+        // 儲存邏輯在 ViewModel 異步執行，UI 依賴 ClassActivity 的觀察者更新
+         Toast.makeText(requireContext(), "課程「${newCourse.courseName}」已新增", Toast.LENGTH_LONG).show() // 移除 Toast, 交給 ClassActivity 顯示
     }
 
 

@@ -10,7 +10,7 @@
     <item
         android:id="@+id/action_friends"
         android:title="好友"
-        android:icon="@drawable/outline_boy_24"
+        android:icon="@drawable/outline_task_24"
         app:showAsAction="ifRoom" />
 
     <item

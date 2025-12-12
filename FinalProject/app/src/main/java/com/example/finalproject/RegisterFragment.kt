@@ -66,7 +66,7 @@ class RegisterFragment : Fragment() {
         usernameInput = view.findViewById(R.id.etRegName)
         registerButton = view.findViewById(R.id.btnRegisterSubmit)
         messageText = view.findViewById(R.id.tvMessage)
-        progressBar = view.findViewById(R.id.progressBar)
+        progressBar = view.findViewById(R.id.progressRagBar)
         progressBar.visibility = View.GONE
 
         // 2. 初始化 Firebase 實例
